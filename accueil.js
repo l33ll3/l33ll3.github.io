@@ -2,7 +2,8 @@
 // pendant que l'ancienne retourne dans son icône.
 
 const DUREE = 320; // l'icône s'ouvre
-const ENTREE = 200; // puis le texte et le téléphone arrivent
+const TEXTE = { delay: 120, duration: 120 }; // le texte arrive avant qu'elle ait fini
+const TELEPHONE = { delay: 150, duration: 170 }; // puis le téléphone, qui se pose en même temps qu'elle
 const COURBE = "cubic-bezier(.5, 0, .12, 1)";
 
 const liste = document.querySelector(".voeux");
@@ -57,6 +58,7 @@ function voler(voeu, de, vers) {
 function arreter() {
   enCours.forEach((fin) => fin());
   enCours = [];
+  document.documentElement.classList.remove("arrivee");
   voeux.forEach((v) => partie(v, "carte").classList.remove("en-vol"));
 }
 
@@ -68,9 +70,9 @@ function basculer(nouveau) {
 }
 
 function entrer(voeu) {
-  const options = { duration: ENTREE, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "backwards" };
-  const texte = partie(voeu, "contenu").animate([{ opacity: 0, transform: "translateX(-16px)" }, { opacity: 1, transform: "none" }], options);
-  const telephone = partie(voeu, "telephone").animate([{ opacity: 0, transform: "translateY(70px)" }, { opacity: 1, transform: "none" }], options);
+  const options = { easing: "cubic-bezier(.2, .8, .3, 1)", fill: "backwards" };
+  const texte = partie(voeu, "contenu").animate([{ opacity: 0, transform: "translateX(-12px)" }, { opacity: 1, transform: "none" }], { ...options, ...TEXTE });
+  const telephone = partie(voeu, "telephone").animate([{ opacity: 0, transform: "translateY(70px)" }, { opacity: 1, transform: "none" }], { ...options, ...TELEPHONE });
   enCours.push(() => { texte.cancel(); telephone.cancel(); });
 }
 
@@ -119,12 +121,10 @@ async function choisir(nouveau) {
   }
 
   voler(ancien, depuis(avant.scene), apres.icone);
+  entrer(nouveau);
   const moi = enCours;
   await voler(nouveau, depuis(avant.icone), apres.scene);
-  if (moi !== enCours) return; // un autre choix est arrivé entre-temps
-
-  arreter();
-  entrer(nouveau);
+  if (moi === enCours) arreter(); // sinon, un autre choix est arrivé entre-temps
 }
 
 voeux.forEach((v) => partie(v, "tuile").addEventListener("click", () => choisir(v)));
@@ -132,12 +132,8 @@ voeux.forEach((v) => partie(v, "tuile").addEventListener("click", () => choisir(
 // Première visite sur ordinateur : la première app s'ouvre toute seule, pour montrer l'effet.
 // C'est index.html qui décide, avant le premier affichage, pour que la carte ne clignote pas.
 async function arrivee() {
-  const page = document.documentElement;
-  if (!page.classList.contains("arrivee")) return;
+  if (!document.documentElement.classList.contains("arrivee")) return;
   const voeu = voeux[0];
-  const carte = partie(voeu, "carte");
-  carte.classList.add("en-vol");
-  page.classList.remove("arrivee");
   const moi = enCours;
   try {
     await Promise.race([
@@ -145,11 +141,12 @@ async function arrivee() {
       new Promise((r) => setTimeout(r, 1200)),
     ]);
   } catch { /* sans l'image, on montre quand même la carte */ }
-  await new Promise((r) => setTimeout(r, 250));
+  await new Promise((r) => setTimeout(r, 150));
   if (moi !== enCours || !voeu.hasAttribute("data-ouvert")) return;
-  await voler(voeu, cadreIcone(voeu), cadreScene(voeu));
-  if (moi !== enCours) return;
-  arreter();
+  partie(voeu, "carte").classList.add("en-vol");
+  document.documentElement.classList.remove("arrivee");
   entrer(voeu);
+  await voler(voeu, cadreIcone(voeu), cadreScene(voeu));
+  if (moi === enCours) arreter();
 }
 arrivee();

@@ -28,10 +28,10 @@
   }
 }
 
-/* Les couleurs de chaque app. --app-clair est le fond de sa scène. */
-.cpret { --app-fond: #ff6a45; --app-texte: #2a1b14; --app-clair: #fff4e6; --cx: 639; }
-.clibre { --app-fond: #ffe14a; --app-texte: #10174f; --app-clair: #ffe14a; --cx: 588; }
-.cquizz { --app-fond: #5644ff; --app-texte: #ffffff; --app-clair: #5644ff; --cx: 575; }
+/* Les couleurs de chaque app. --app-clair est le fond de sa scène, --app-encre le trait de ses dessins. */
+.cpret { --app-fond: #ff6a45; --app-texte: #2a1b14; --app-encre: #2a1b14; --app-clair: #fff4e6; --cx: 639; }
+.clibre { --app-fond: #ffe14a; --app-texte: #10174f; --app-encre: #10174f; --app-clair: #ffe14a; --cx: 588; }
+.cquizz { --app-fond: #5644ff; --app-texte: #ffffff; --app-encre: #0e0747; --app-clair: #5644ff; --cx: 575; }
 
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -53,27 +53,27 @@ p { text-wrap: pretty; }
 .cadre { width: 100%; max-width: 600px; margin-inline: auto; padding-inline: 20px; }
 
 .bouton {
+  --relief: 5px; /* la longueur de l'ombre, dont dépendent le survol et l'appui */
   display: inline-block;
   padding: 20px 34px;
   border: 4px solid var(--contour); border-radius: 999px;
   background: var(--surface); color: var(--texte);
-  box-shadow: 5px 5px 0 var(--ombre);
+  box-shadow: var(--relief) var(--relief) 0 var(--ombre);
   font-size: 24px; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap;
   transition: translate .12s, box-shadow .12s;
 }
 .bouton.principal { background: var(--bouton); color: var(--sur-bouton); }
 @media (hover: hover) {
-  .bouton:hover { translate: 2px 2px; box-shadow: 3px 3px 0 var(--ombre); }
+  .bouton:hover { translate: calc(.4 * var(--relief)) calc(.4 * var(--relief)); box-shadow: calc(.6 * var(--relief)) calc(.6 * var(--relief)) 0 var(--ombre); }
 }
-.bouton:active { translate: 5px 5px; box-shadow: 0 0 0 var(--ombre); }
+.bouton:active { translate: var(--relief) var(--relief); box-shadow: 0 0 0 var(--ombre); }
 
 /* En-tête et pied de page */
 .entete { display: flex; align-items: center; justify-content: space-between; height: 84px; }
 .logo { display: block; border-radius: 8px; }
 .logo img { width: min(132px, 34vw); height: auto; }
-.entete .bouton { padding: 12px 23px; border-width: 3px; font-size: 18px; box-shadow: 4px 4px 0 var(--ombre); }
+.entete .bouton { --relief: 4px; padding: 12px 23px; border-width: 3px; font-size: 18px; }
 .pied { padding-block: 30px 28px; color: var(--texte-secondaire); font-size: 16px; font-weight: 700; line-height: 1.3; }
-.pied p + p { margin-top: 8px; }
 
 /* ---------- Accueil ---------- */
 .intro { position: relative; padding-top: 14px; }
@@ -122,7 +122,7 @@ html:not(.js) .tuile { display: none; }
 .vol { position: absolute; z-index: 2; overflow: hidden; background: var(--app-clair); box-shadow: 0 0 0 4px var(--contour); pointer-events: none; }
 .vol img { position: absolute; left: 0; top: 0; height: auto; transform-origin: 0 0; will-change: transform; }
 .vol + .vol { z-index: 3; }
-.en-vol .scene, .en-vol .contenu, .en-vol .telephone,
+.en-vol .scene,
 .arrivee .scene, .arrivee .contenu, .arrivee .telephone { visibility: hidden; }
 
 /* ---------- Page d'une app ---------- */
@@ -141,7 +141,7 @@ html:not(.js) .tuile { display: none; }
 .captures { margin-top: 34px; display: grid; gap: 52px; }
 .captures h3 { font-size: 30px; line-height: 1.1; }
 .captures p { margin-top: 6px; }
-.telephone { background: var(--app-texte); }
+.telephone { background: var(--app-encre); }
 .telephone img { width: 100%; height: auto; }
 .captures .telephone { width: min(310px, 100%); margin: 24px auto 0; padding: 8px; border-radius: 44px; }
 .captures .telephone img { border-radius: 36px; }
@@ -167,13 +167,11 @@ html:not(.js) .tuile { display: none; }
 
   body { font-size: calc(25 * var(--u)); line-height: 1.38; }
   .cadre { max-width: calc(1440 * var(--u)); padding-inline: calc(60 * var(--u)); }
-  .bouton { padding: calc(16 * var(--u)) calc(30 * var(--u)); border-width: calc(4 * var(--u)); font-size: calc(24 * var(--u)); box-shadow: calc(5 * var(--u)) calc(5 * var(--u)) 0 var(--ombre); }
+  .bouton, .entete .bouton { --relief: calc(5 * var(--u)); padding: calc(16 * var(--u)) calc(30 * var(--u)); border-width: calc(4 * var(--u)); font-size: calc(24 * var(--u)); }
 
   .entete { height: calc(120 * var(--u)); }
   .logo img { width: calc(196 * var(--u)); }
-  .entete .bouton { padding: calc(16 * var(--u)) calc(30 * var(--u)); border-width: calc(4 * var(--u)); font-size: calc(24 * var(--u)); box-shadow: calc(5 * var(--u)) calc(5 * var(--u)) 0 var(--ombre); }
-  .pied { display: flex; justify-content: space-between; padding-block: calc(36 * var(--u)); font-size: calc(21 * var(--u)); }
-  .pied p + p { margin-top: 0; }
+  .pied { padding-block: calc(36 * var(--u)); font-size: calc(21 * var(--u)); }
 
   /* Accueil */
   .intro { padding-top: calc(10 * var(--u)); min-height: calc(202 * var(--u)); }
@@ -191,6 +189,7 @@ html:not(.js) .tuile { display: none; }
 
   .carte { border: 0; border-radius: calc(30 * var(--u)); box-shadow: 0 0 0 calc(4 * var(--u)) var(--contour), calc(14 * var(--u)) calc(14 * var(--u)) 0 calc(4 * var(--u)) var(--ombre); }
   .voeux .carte { grid-area: 1 / 2 / 4 / 3; }
+  .voeux .contenu, .voeux .telephone { z-index: 4; }
   .voeux .en-vol, .arrivee .voeux .carte { background: var(--surface); }
   .accroche { white-space: nowrap; }
   .carte .scene { position: absolute; inset: 0; aspect-ratio: auto; border: 0; }
