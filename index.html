@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>l33ll3 · Des apps qui font gagner du temps</title>
+<meta name="description" content="l33ll3 imagine et réalise des apps pour iPhone et Android. On part d’un problème qu’on vit, on en fait un outil simple.">
+<link rel="canonical" href="https://l33ll3.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="l33ll3">
+<meta property="og:title" content="l33ll3 · Des apps qui font gagner du temps">
+<meta property="og:description" content="l33ll3 imagine et réalise des apps pour iPhone et Android. On part d’un problème qu’on vit, on en fait un outil simple.">
+<meta property="og:url" content="https://l33ll3.github.io/">
+<meta property="og:image" content="https://l33ll3.github.io/images/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6faf0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f2a20" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/images/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/icone-180.png">
+<link rel="preload" href="/polices/gabarito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>
+  (function (page) {
+    page.classList.add("js");
+    // Première visite sur ordinateur : la carte attend vide, puis C’pret s’ouvre (accueil.js).
+    try {
+      if (!matchMedia("(min-width: 1000px) and (prefers-reduced-motion: no-preference)").matches) return;
+      if (document.hidden || sessionStorage.getItem("vu")) return;
+      sessionStorage.setItem("vu", "oui");
+      page.classList.add("arrivee");
+      setTimeout(function () { page.classList.remove("arrivee"); }, 4000);
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+<script src="/accueil.js" defer></script>
+</head>
+<body class="une-page">
+<header class="cadre entete">
+  <a class="logo" href="/" aria-label="l33ll3, accueil">
+    <picture>
+      <source srcset="/images/logo-sombre.svg" media="(prefers-color-scheme: dark)">
+      <img src="/images/logo-clair.svg" alt="" width="2671" height="910">
+    </picture>
+  </a>
+  <a class="bouton" href="mailto:l33ll3.team@gmail.com">Nous écrire</a>
+</header>
+<main>
+<div class="cadre">
+  <div class="intro">
+    <h1>Des apps qui font gagner du temps.</h1>
+    <p>l33ll3 imagine et réalise des apps pour iPhone et Android. On part d’un problème qu’on vit, on en fait un outil simple.</p>
+    <img class="genie" src="/images/genie.svg" alt="" width="1264" height="1531">
+  </div>
+  <div class="voeux">
+    <section class="voeu cpret" data-ouvert>
+      <button class="tuile" type="button" aria-expanded="true" aria-controls="carte-cpret">
+        <span class="icone"><img src="/images/icone-cpret.svg" alt="" width="256" height="256"></span>
+        <span><span class="nom">C’pret</span> <span class="souhait">Manger sans faire la queue</span></span>
+      </button>
+      <div class="carte" id="carte-cpret" tabindex="-1">
+        <div class="scene"><img src="/images/scene-cpret.svg" alt="" width="2500" height="1100"></div>
+        <div class="contenu">
+          <h2 class="grand-nom">C’pret</h2>
+          <p class="accroche">Commande le matin.<br>Mange à midi.</p>
+          <p class="resume">Le midi, la file peut prendre 20 minutes. Avec C’pret, on commande le matin et on récupère son repas avec un simple numéro.</p>
+          <p class="plateformes">iPhone et Android</p>
+          <p class="action"><a class="bouton" href="/cpret/">Voir C’pret</a></p>
+        </div>
+        <div class="telephone"><img src="/images/cpret-ticket.webp" alt="Écran de C’pret : la commande numéro 27 de Lucas, à retirer entre 11h15 et 11h30." width="780" height="1690"></div>
+      </div>
+    </section>
+    <section class="voeu clibre">
+      <button class="tuile" type="button" aria-expanded="false" aria-controls="carte-clibre">
+        <span class="icone"><img src="/images/icone-clibre.svg" alt="" width="256" height="256"></span>
+        <span><span class="nom">C’libre</span> <span class="souhait">Trouver une salle libre</span></span>
+      </button>
+      <div class="carte" id="carte-clibre" tabindex="-1">
+        <div class="scene"><img src="/images/scene-clibre.svg" alt="" width="2500" height="1100"></div>
+        <div class="contenu">
+          <h2 class="grand-nom">C’libre</h2>
+          <p class="accroche">Une salle libre,<br>tout de suite.</p>
+          <p class="resume">Trouver où travailler entre deux cours, c’est tester les portes une par une. C’libre compare toutes les salles et met la meilleure en premier.</p>
+          <p class="plateformes">iPhone et Android</p>
+          <p class="action"><a class="bouton" href="/clibre/">Voir C’libre</a></p>
+        </div>
+        <div class="telephone"><img src="/images/clibre-accueil.webp" alt="Écran de C’libre : la liste des salles libres, avec leur durée." width="780" height="1690"></div>
+      </div>
+    </section>
+    <section class="voeu cquizz">
+      <button class="tuile" type="button" aria-expanded="false" aria-controls="carte-cquizz">
+        <span class="icone"><img src="/images/icone-cquizz.svg" alt="" width="256" height="256"></span>
+        <span><span class="nom">C’quizz</span> <span class="souhait">Retenir son cours, bientôt</span></span>
+      </button>
+      <div class="carte" id="carte-cquizz" tabindex="-1">
+        <div class="scene"><img src="/images/scene-cquizz.svg" alt="" width="2500" height="1100"></div>
+        <div class="contenu">
+          <h2 class="grand-nom">C’quizz</h2>
+          <p class="accroche">Retiens ton cours,<br>même des mois après.</p>
+          <p class="resume">On oublie un cours en quelques semaines. C’quizz en fait un quiz, et montre ce qu’on ne sait plus.</p>
+          <p class="plateformes">Téléphone et ordinateur</p>
+          <p class="action"><span class="bientot">Bientôt</span></p>
+        </div>
+        <div class="telephone"><img src="/images/cquizz-parcours.webp" alt="Écran de C’quizz : un quiz avancé jusqu’au quatrième thème sur cinq." width="393" height="852"></div>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="cadre pied">
+  <p>l33ll3, 2026</p>
+  <p>Site hébergé par GitHub Pages</p>
+</footer>
+</body>
+</html>
